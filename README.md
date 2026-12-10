@@ -49,11 +49,13 @@ Sealog-Blockchain-DApp/
 │       ├── Verifikasi CID salah (false).png
 │       └── ... dokumentasi pengujian lainnya
 └── frontend/
-    ├── index.html
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── app.js
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│        └── app.js
+│
+├── README.md
 ```
 
 ## Jaringan dan Smart Contract
