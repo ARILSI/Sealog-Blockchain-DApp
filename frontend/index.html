@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2d">
+  <meta name="description" content="SeaLog - Logbook aktivitas kapal nelayan berbasis blockchain Ethereum Sepolia.">
+  <title>SeaLog — Maritime Logbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="SeaLog beranda">
+        <span class="brand-mark">S<span>⌁</span></span>
+        <span><strong>SeaLog</strong><small>MARITIME LEDGER</small></span>
+      </a>
+      <div class="network-pill"><span class="pulse"></span> ETHEREUM SEPOLIA</div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Ringkasan</a>
+        <a class="nav-link" href="#vessels"><span class="nav-icon">▤</span> Data kapal</a>
+        <a class="nav-link" href="#voyages"><span class="nav-icon">⌁</span> Pelayaran</a>
+        <a class="nav-link" href="#catches"><span class="nav-icon">◈</span> Hasil tangkapan</a>
+        <a class="nav-link" href="#verification"><span class="nav-icon">✓</span> Verifikasi CID</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span>◈</span><div><strong>Data tercatat di blockchain</strong><small>Transparan · Terdesentralisasi</small></div></div>
+        <small class="sidebar-version">SeaLog DApp · Academic Prototype</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">S<span>⌁</span></span><strong>SeaLog</strong></div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Ringkasan</strong></div>
+        <div class="top-actions">
+          <span class="chain-label"><i></i> Sepolia Testnet</span>
+          <button id="connectButton" class="wallet-button"><span>◉</span> Hubungkan Wallet</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome" id="overview">
+          <div>
+            <p class="eyebrow">MARITIME ACTIVITY MANAGEMENT</p>
+            <h1>Logbook pelayaran,<br><em>lebih transparan.</em></h1>
+            <p class="welcome-copy">Kelola data kapal, catat perjalanan, dan verifikasi hasil tangkapan nelayan melalui jaringan blockchain.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="wave wave-one"></div><div class="wave wave-two"></div><div class="boat">⌁</div><span class="art-label">ON-CHAIN RECORDS</span></div>
+        </section>
+
+        <section class="connection-card">
+          <div class="connection-icon">◉</div>
+          <div class="connection-copy"><strong id="connectionTitle">Wallet belum terhubung</strong><span id="connectionStatus">Hubungkan MetaMask untuk mulai menggunakan SeaLog.</span><small id="walletAddress">Alamat wallet akan tampil di sini.</small></div>
+          <div class="contract-control"><label for="contractAddress">CONTRACT ADDRESS</label><div class="contract-input-wrap"><input id="contractAddress" spellcheck="false" value="0x45d7fD2FAFb2fF960bDF11B7A6Aee397e933983E" aria-label="Alamat smart contract"><button id="loadContractButton" class="load-button">Muat kontrak</button></div></div>
+        </section>
+
+        <section class="stats-grid" aria-label="Statistik kontrak">
+          <article class="stat-card"><div class="stat-top"><span>Total kapal</span><span class="stat-icon teal">▤</span></div><strong id="vesselCounter">—</strong><small>Terdaftar di kontrak</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total pelayaran</span><span class="stat-icon blue">⌁</span></div><strong id="voyageCounter">—</strong><small>Catatan perjalanan</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total tangkapan</span><span class="stat-icon amber">◈</span></div><strong id="catchCounter">—</strong><small>Data hasil tangkapan</small></article>
+          <article class="stat-card network-stat"><div class="stat-top"><span>Status jaringan</span><span class="stat-icon green">⌁</span></div><strong>Sepolia</strong><small><span class="live-dot"></span> Testnet aktif</small></article>
+        </section>
+
+        <div class="section-heading" id="vessels"><div><p class="eyebrow">VESSEL MANAGEMENT</p><h2>Kelola kapal</h2></div><span class="section-number">01 / 04</span></div>
+        <section class="feature-grid">
+          <article class="panel feature-panel">
+            <div class="panel-heading"><div class="panel-icon teal">▤</div><div><h3>Daftarkan kapal</h3><p>Tambahkan identitas kapal ke blockchain.</p></div></div>
+            <form id="vesselForm" class="form-grid">
+              <div class="field full"><label for="vesselName">Nama kapal</label><input id="vesselName" placeholder="Contoh: KM Mina Jaya" required></div>
+              <div class="field"><label for="registrationNumber">Nomor registrasi</label><input id="registrationNumber" placeholder="KM-001" required></div>
+              <div class="field"><label for="vesselType">Jenis kapal</label><input id="vesselType" placeholder="Nelayan" required></div>
+              <div class="field full"><label for="capacityKg">Kapasitas (kg)</label><input id="capacityKg" type="number" min="1" step="1" placeholder="5000" required></div>
+              <div class="full"><button class="primary-button" type="submit">Daftarkan kapal <span>→</span></button></div>
+            </form>
+          </article>
+          <article class="panel feature-panel">
+            <div class="panel-heading"><div class="panel-icon violet">♙</div><div><h3>Akses kapten</h3><p>Atur wallet yang berhak mengelola pelayaran.</p></div></div>
+            <div class="field"><label for="assignVesselId">ID kapal</label><input id="assignVesselId" type="number" min="1" placeholder="Contoh: 1"></div>
+            <div class="field"><label for="captainAddress">Alamat wallet kapten</label><input id="captainAddress" placeholder="0x..." spellcheck="false"></div>
+            <div class="button-row"><button id="assignButton" class="primary-button" type="button">Berikan akses <span>→</span></button><button id="revokeButton" class="outline-button" type="button">Cabut akses</button></div>
+            <p class="field-hint">Hanya pemilik kapal yang dapat mengatur akses kapten.</p>
+          </article>
+        </section>
+
+        <div class="section-heading" id="voyages"><div><p class="eyebrow">VOYAGE OPERATIONS</p><h2>Aktivitas pelayaran</h2></div><span class="section-number">02 / 04</span></div>
+        <section class="feature-grid">
+          <article class="panel feature-panel">
+            <div class="panel-heading"><div class="panel-icon blue">⌁</div><div><h3>Mulai pelayaran</h3><p>Buat catatan keberangkatan kapal.</p></div></div>
+            <div class="field"><label for="startVesselId">ID kapal</label><input id="startVesselId" type="number" min="1" placeholder="Contoh: 1"></div>
+            <div class="field"><label for="departureLocation">Lokasi keberangkatan</label><input id="departureLocation" placeholder="Pelabuhan Tegal"></div>
+            <div class="field"><label for="destination">Tujuan pelayaran</label><input id="destination" placeholder="Perairan Laut Jawa"></div>
+            <button id="startVoyageButton" class="primary-button" type="button">Mulai pelayaran <span>→</span></button>
+          </article>
+          <article class="panel feature-panel">
+            <div class="panel-heading"><div class="panel-icon amber">◷</div><div><h3>Selesaikan pelayaran</h3><p>Tandai perjalanan sebagai selesai.</p></div></div>
+            <div class="field"><label for="completeVoyageId">ID pelayaran</label><input id="completeVoyageId" type="number" min="1" placeholder="Contoh: 1"></div>
+            <div class="info-box"><span>i</span><p>Pastikan ID pelayaran benar. Pelayaran yang sudah selesai tidak dapat diaktifkan kembali.</p></div>
+            <button id="completeVoyageButton" class="primary-button" type="button">Selesaikan pelayaran <span>→</span></button>
+          </article>
+        </section>
+
+        <div class="section-heading" id="catches"><div><p class="eyebrow">CATCH DOCUMENTATION</p><h2>Catatan hasil tangkapan</h2></div><span class="section-number">03 / 04</span></div>
+        <section class="panel wide-panel">
+          <div class="panel-heading"><div class="panel-icon teal">◈</div><div><h3>Simpan hasil tangkapan</h3><p>Hubungkan detail tangkapan dengan catatan pelayaran dan CID file IPFS.</p></div></div>
+          <form id="catchForm" class="form-grid catch-grid">
+            <div class="field"><label for="catchVoyageId">ID pelayaran</label><input id="catchVoyageId" type="number" min="1" placeholder="1" required></div>
+            <div class="field"><label for="fishType">Jenis ikan</label><input id="fishType" placeholder="Tongkol" required></div>
+            <div class="field"><label for="weightGram">Berat (gram)</label><input id="weightGram" type="number" min="1" step="1" placeholder="250000" required></div>
+            <div class="field"><label for="catchLocation">Lokasi tangkapan</label><input id="catchLocation" placeholder="Perairan Laut Jawa" required></div>
+            <div class="field full"><label for="ipfsCID">IPFS CID</label><input id="ipfsCID" placeholder="Masukkan CID file foto/dokumen dari IPFS" required></div>
+            <div class="full form-footer"><span class="field-hint">Berat dicatat dalam gram. Contoh: 250000 gram = 250 kg.</span><button class="primary-button" type="submit">Simpan tangkapan <span>→</span></button></div>
+          </form>
+        </section>
+
+        <div class="section-heading" id="verification"><div><p class="eyebrow">ON-CHAIN VERIFICATION</p><h2>Data & verifikasi</h2></div><span class="section-number">04 / 04</span></div>
+        <section class="feature-grid read-grid">
+          <article class="panel feature-panel">
+            <div class="panel-heading"><div class="panel-icon blue">⌕</div><div><h3>Lihat data kapal</h3><p>Baca detail kapal langsung dari smart contract.</p></div></div>
+            <div class="field"><label for="readVesselId">ID kapal</label><input id="readVesselId" type="number" min="1" placeholder="Contoh: 1"></div>
+            <button id="readVesselButton" class="outline-button full-button" type="button">Tampilkan data kapal</button>
+            <pre id="vesselOutput" class="result-box">Data kapal akan tampil di sini.</pre>
+          </article>
+          <article class="panel feature-panel">
+            <div class="panel-heading"><div class="panel-icon green">✓</div><div><h3>Verifikasi CID</h3><p>Periksa kecocokan CID dengan data tersimpan.</p></div></div>
+            <div class="field"><label for="verifyCatchId">ID tangkapan</label><input id="verifyCatchId" type="number" min="1" placeholder="Contoh: 1"></div>
+            <div class="field"><label for="verifyCID">CID yang diperiksa</label><input id="verifyCID" placeholder="Tempel CID IPFS"></div>
+            <button id="verifyButton" class="outline-button full-button" type="button">Verifikasi CID</button>
+            <div id="verifyResult" class="verify-result">Hasil verifikasi akan tampil di sini.</div>
+          </article>
+        </section>
+
+        <section class="panel activity-panel">
+          <div class="activity-heading"><div><p class="eyebrow">TRANSACTION HISTORY</p><h2>Log aktivitas</h2></div><button id="clearLogButton" class="text-button" type="button">Bersihkan log</button></div>
+          <div id="logOutput" class="log-list"><div class="empty-log"><span>⌁</span>Belum ada aktivitas. Transaksi dan hasil pembacaan akan tercatat di sini.</div></div>
+        </section>
+        <footer class="page-footer"><span>© 2026 SeaLog · Proyek UAS Blockchain</span><span>Built on Ethereum Sepolia</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
