@@ -15,7 +15,7 @@ SeaLog adalah prototipe Decentralized Application (DApp) untuk mencatat identita
 Frontend disiapkan untuk **Ethereum Sepolia Testnet**.
 
 - Chain ID: `11155111` (hex: `0xaa36a7`)
-- Contract address: `0x45d7fD2FAFb2fF960bDF11B7A6Aee397e933983E`
+- Contract address: `0x9D3cF4f4edF4895A44397857AFfFee8aF9764A5b`
 - Explorer: https://sepolia.etherscan.io/address/0x45d7fD2FAFb2fF960bDF11B7A6Aee397e933983E
 
 Alamat kontrak sudah diisi otomatis pada kolom Contract Address. Jika kontrak di-deploy ulang ke alamat berbeda, ubah nilai `CONTRACT_ADDRESS_DEFAULT` di `frontend/js/app.js` atau masukkan alamat baru pada kolom tersebut.
